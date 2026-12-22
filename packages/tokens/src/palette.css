@@ -1,0 +1,72 @@
+/**
+ * PulseKit · 原始色板与尺度
+ * 只放"与主题无关的原始值"，主题差异全部在 themes.css 里做语义映射。
+ * 模块内不允许直接引用 --pk-* 原始值，必须使用 --primary / --card 这类语义变量。
+ */
+:root {
+  /* 中性色（浅色基准，贴近 slate 系） */
+  --pk-white: #ffffff;
+  --pk-slate-50: #f8fafc;
+  --pk-slate-100: #f1f5f9;
+  --pk-slate-200: #e2e8f0;
+  --pk-slate-300: #cbd5e1;
+  --pk-slate-400: #94a3b8;
+  --pk-slate-500: #64748b;
+  --pk-slate-600: #475569;
+  --pk-slate-700: #334155;
+  --pk-slate-800: #1e293b;
+  --pk-slate-900: #0f172a;
+
+  /* 中性色（暗色基准，贴近 zinc 系） */
+  --pk-zinc-950: #09090b;
+  --pk-zinc-900: #18181b;
+  --pk-zinc-800: #27272a;
+  --pk-zinc-700: #3f3f46;
+  --pk-zinc-500: #71717a;
+  --pk-zinc-400: #a1a1aa;
+  --pk-zinc-300: #d4d4d8;
+  --pk-zinc-100: #f4f4f5;
+
+  /* 主题 A · pulse（靛蓝，默认） */
+  --pk-pulse-50: #eef2ff;
+  --pk-pulse-100: #e0e7ff;
+  --pk-pulse-400: #818cf8;
+  --pk-pulse-500: #6366f1;
+  --pk-pulse-600: #4f46e5;
+  --pk-pulse-700: #4338ca;
+
+  /* 主题 B · ocean（青绿） */
+  --pk-ocean-50: #f0fdfa;
+  --pk-ocean-100: #ccfbf1;
+  --pk-ocean-400: #2dd4bf;
+  --pk-ocean-500: #14b8a6;
+  --pk-ocean-600: #0d9488;
+  --pk-ocean-700: #0f766e;
+
+  /* 主题 C · ember（暖橙） */
+  --pk-ember-50: #fff7ed;
+  --pk-ember-100: #ffedd5;
+  --pk-ember-400: #fb923c;
+  --pk-ember-500: #f97316;
+  --pk-ember-600: #ea580c;
+  --pk-ember-700: #c2410c;
+
+  /* 语义状态色 */
+  --pk-danger-400: #f87171;
+  --pk-danger-600: #dc2626;
+  --pk-success-400: #34d399;
+  --pk-success-600: #059669;
+
+  /* 字体栈：优先系统字体，保证中英文混排基线一致 */
+  --pk-font-sans:
+    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --pk-font-mono:
+    ui-monospace, SFMono-Regular, "Cascadia Mono", Consolas, "Liberation Mono",
+    monospace;
+
+  /* 动效曲线：统一使用克制的短时长过渡 */
+  --pk-duration-fast: 120ms;
+  --pk-duration-base: 180ms;
+  --pk-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}

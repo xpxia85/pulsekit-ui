@@ -1,0 +1,44 @@
+/**
+ * PulseKit · 基础层
+ * 只做全局重置与排版基线，不写任何业务或组件样式。
+ */
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--pk-font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background-color: var(--primary-soft);
+    color: var(--primary-soft-foreground);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  code,
+  pre,
+  kbd {
+    font-family: var(--pk-font-mono);
+  }
+}
+
+/* 细分滚动条：只作用于声明了该工具类的容器，避免出现浏览器级滚动条 */
+@utility pk-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}

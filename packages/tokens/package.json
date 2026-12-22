@@ -1,0 +1,15 @@
+{
+  "name": "@pulsekit/tokens",
+  "version": "0.1.0",
+  "description": "PulseKit design tokens — single visual base for every module (3 themes + dark mode).",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": ["*.css"],
+  "files": ["src"],
+  "exports": {
+    ".": "./src/index.css",
+    "./palette": "./src/palette.css",
+    "./themes": "./src/themes.css"
+  },
+  "keywords": ["design-tokens", "tailwindcss", "theme", "pulsekit"]
+}

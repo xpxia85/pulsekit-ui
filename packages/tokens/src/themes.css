@@ -1,0 +1,101 @@
+/**
+ * PulseKit · 语义主题层
+ * 切换方式：<html data-theme="pulse|ocean|ember">，暗色再加 class="dark"。
+ * 模块只消费这里的语义变量，换主题时整模块一起变，无需改组件代码。
+ */
+
+/* ---------- 浅色中性层（默认） ---------- */
+:root {
+  color-scheme: light;
+
+  --background: var(--pk-slate-50);
+  --foreground: var(--pk-slate-900);
+  --card: var(--pk-white);
+  --card-foreground: var(--pk-slate-900);
+  --muted: var(--pk-slate-100);
+  --muted-foreground: var(--pk-slate-500);
+  --secondary: var(--pk-slate-100);
+  --secondary-foreground: var(--pk-slate-700);
+  /* 极细边框，靠色块差分隔而不是阴影 */
+  --border: #e6ebf2;
+  --input: #dce3ec;
+
+  --danger: var(--pk-danger-600);
+  --danger-foreground: var(--pk-white);
+  --success: var(--pk-success-600);
+
+  --radius: 0.75rem;
+}
+
+/* ---------- 主题 A · pulse（默认主题，同时作为无色值兜底） ---------- */
+:root,
+[data-theme="pulse"] {
+  --primary: var(--pk-pulse-600);
+  --primary-foreground: var(--pk-white);
+  --primary-soft: var(--pk-pulse-50);
+  --primary-soft-foreground: var(--pk-pulse-700);
+  --ring: var(--pk-pulse-500);
+}
+
+/* ---------- 主题 B · ocean ---------- */
+[data-theme="ocean"] {
+  --primary: var(--pk-ocean-600);
+  --primary-foreground: var(--pk-white);
+  --primary-soft: var(--pk-ocean-50);
+  --primary-soft-foreground: var(--pk-ocean-700);
+  --ring: var(--pk-ocean-500);
+}
+
+/* ---------- 主题 C · ember ---------- */
+[data-theme="ember"] {
+  --primary: var(--pk-ember-600);
+  --primary-foreground: var(--pk-white);
+  --primary-soft: var(--pk-ember-50);
+  --primary-soft-foreground: var(--pk-ember-700);
+  --ring: var(--pk-ember-500);
+}
+
+/* ---------- 暗色中性层 + pulse 暗色强调色 ---------- */
+.dark {
+  color-scheme: dark;
+
+  --background: var(--pk-zinc-950);
+  --foreground: var(--pk-zinc-100);
+  --card: var(--pk-zinc-900);
+  --card-foreground: var(--pk-zinc-100);
+  --muted: #1f1f23;
+  --muted-foreground: var(--pk-zinc-400);
+  --secondary: #232327;
+  --secondary-foreground: #e4e4e7;
+  --border: #27272a;
+  --input: #303034;
+
+  --danger: var(--pk-danger-400);
+  --danger-foreground: #1a0505;
+  --success: var(--pk-success-400);
+
+  --primary: var(--pk-pulse-400);
+  --primary-foreground: #0b0b12;
+  --primary-soft: color-mix(in oklab, var(--pk-pulse-500) 18%, var(--pk-zinc-900));
+  --primary-soft-foreground: var(--pk-pulse-100);
+  --ring: var(--pk-pulse-400);
+}
+
+/* ---------- ocean / ember 暗色强调色 ---------- */
+.dark[data-theme="ocean"],
+.dark [data-theme="ocean"] {
+  --primary: var(--pk-ocean-400);
+  --primary-foreground: #04201d;
+  --primary-soft: color-mix(in oklab, var(--pk-ocean-500) 18%, var(--pk-zinc-900));
+  --primary-soft-foreground: var(--pk-ocean-100);
+  --ring: var(--pk-ocean-400);
+}
+
+.dark[data-theme="ember"],
+.dark [data-theme="ember"] {
+  --primary: var(--pk-ember-400);
+  --primary-foreground: #221003;
+  --primary-soft: color-mix(in oklab, var(--pk-ember-500) 18%, var(--pk-zinc-900));
+  --primary-soft-foreground: var(--pk-ember-100);
+  --ring: var(--pk-ember-400);
+}

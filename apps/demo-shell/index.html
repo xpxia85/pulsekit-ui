@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="pulse">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PulseKit UI · 模块化前端产品线</title>
+    <script>
+      // 首屏前恢复主题，避免浅色闪一下
+      try {
+        var saved = JSON.parse(localStorage.getItem("pulsekit-demo") || "{}");
+        if (saved.theme) document.documentElement.dataset.theme = saved.theme;
+        if (saved.mode === "dark") document.documentElement.classList.add("dark");
+      } catch (error) {
+        /* 忽略损坏的本地存储 */
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

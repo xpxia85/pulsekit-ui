@@ -1,0 +1,4 @@
+@import "@pulsekit/tokens";
+
+/* 让 Tailwind 同时扫描 workspace 内的模块与原子组件源码 */
+@source "../../../packages";
