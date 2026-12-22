@@ -15,7 +15,8 @@ pulsekit-ui/
 │   ├── core/                # cn()、空状态、骨架屏，无业务耦合
 │   ├── ui/                  # Button / Input / Card / Badge / Checkbox / Separator / Label
 │   └── modules/
-│       └── auth/            # ✅ 已交付：登录 / 注册 / 找回密码分屏模块
+│       ├── auth/            # ✅ 已交付：登录 / 注册 / 找回密码分屏模块
+│       └── dashboard/       # ✅ 已交付：KPI 看板 + 趋势图 + 来源分布 + 动态流
 ├── apps/
 │   └── demo-shell/          # 模块拼装预览站（在线 Demo 用）
 └── scripts/
@@ -77,7 +78,7 @@ npm run dev
 | 模块 | 包名 | 状态 |
 | :--- | :--- | :--- |
 | 认证 | `@pulsekit/auth` | ✅ 已交付（可抽离） |
-| 数据总览 | `@pulsekit/dashboard` | 规划中 |
+| 数据总览 | `@pulsekit/dashboard` | ✅ 已交付（可抽离） |
 | 书架检索 | `@pulsekit/shelf` | 规划中 |
 | 详情抽屉 | `@pulsekit/drawer` | 规划中 |
 | 订阅账单 | `@pulsekit/billing` | 规划中 |

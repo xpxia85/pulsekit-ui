@@ -1,0 +1,29 @@
+{
+  "name": "@pulsekit/dashboard",
+  "version": "0.1.0",
+  "description": "PulseKit dashboard module — KPI 看板 + 趋势图 + 来源分布 + 动态流，ECharts 按需引入。",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "files": ["src"],
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@pulsekit/core": "workspace:*",
+    "@pulsekit/ui": "workspace:*",
+    "echarts": "^6.1.0"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "react": "^19.3.1"
+  }
+}

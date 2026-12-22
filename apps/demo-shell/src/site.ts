@@ -7,6 +7,7 @@ export interface NavItem {
 export const NAV_ITEMS: NavItem[] = [
   { href: "/", label: "概览" },
   { href: "/auth", label: "认证模块" },
+  { href: "/dashboard", label: "数据总览" },
 ];
 
 export interface ModuleEntry {
@@ -31,8 +32,9 @@ export const MODULES: ModuleEntry[] = [
     id: "dashboard",
     pkg: "@pulsekit/dashboard",
     name: "数据总览",
-    summary: "KPI 看板、趋势图与动态流，图表走 ECharts 本地包。",
-    status: "planned",
+    summary: "KPI 看板、趋势图与动态流，ECharts 按需引入，颜色跟随设计令牌。",
+    status: "ready",
+    href: "/dashboard",
   },
   {
     id: "shelf",

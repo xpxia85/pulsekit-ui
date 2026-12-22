@@ -11,5 +11,7 @@ export default defineConfig({
   build: {
     outDir: "dist",
     sourcemap: false,
+    // dashboard 分包内含 ECharts（按需引入后仍有 ~505KB），阈值放宽到 600KB
+    chunkSizeWarningLimit: 600,
   },
 });

@@ -34,6 +34,14 @@ const REGISTRY = {
     mock: "authMockData",
     actionType: "AuthAction",
     title: "认证模块",
+    wrapInCard: true,
+  },
+  dashboard: {
+    entry: "DashboardOverview",
+    mock: "dashboardMockData",
+    actionType: "DashboardAction",
+    title: "数据总览模块",
+    wrapInCard: false,
   },
 };
 
@@ -148,10 +156,26 @@ function buildPlaygroundManifest(moduleName, shellManifest) {
 
 /** 生成 playground 入口文件内容，把模块真的渲染出来 */
 function buildPlaygroundAppSource(moduleName, registry) {
-  return [
+  const moduleNode = registry.wrapInCard
+    ? [
+        '      <Card className="overflow-hidden p-0">',
+        `        <${registry.entry} data={${registry.mock}} onAction={handleAction} />`,
+        "      </Card>",
+      ]
+    : [
+        "      <div>",
+        `        <${registry.entry} data={${registry.mock}} onAction={handleAction} />`,
+        "      </div>",
+      ];
+
+  const importLines = [
     'import { useState } from "react";',
     `import { ${registry.entry}, ${registry.mock}, type ${registry.actionType} } from "@pulsekit/${moduleName}";`,
-    'import { Card } from "@pulsekit/ui";',
+  ];
+  if (registry.wrapInCard) importLines.push('import { Card } from "@pulsekit/ui";');
+
+  return [
+    ...importLines,
     "",
     "export function App() {",
     "  const [events, setEvents] = useState<string[]>([]);",
@@ -162,13 +186,11 @@ function buildPlaygroundAppSource(moduleName, registry) {
     "",
     "  return (",
     '    <div className="mx-auto w-full max-w-6xl space-y-6 p-4 lg:p-8">',
-    "      <header className=\"space-y-2\">",
+    '      <header className="space-y-2">',
     `        <h1 className="text-2xl font-semibold tracking-tight">@pulsekit/${moduleName} · 独立运行示例</h1>`,
     '        <p className="text-sm text-muted-foreground">这个页面完全来自被抽离的模块包，改 data 就能换成你自己的品牌。</p>',
     "      </header>",
-    "      <Card className=\"overflow-hidden p-0\">",
-    `        <${registry.entry} data={${registry.mock}} onAction={handleAction} />`,
-    "      </Card>",
+    ...moduleNode,
     '      <Card className="p-5">',
     '        <p className="text-sm font-medium">onAction 输出</p>',
     '        {events.length ? (',

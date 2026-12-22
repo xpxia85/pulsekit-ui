@@ -1,18 +1,45 @@
+import { lazy, Suspense } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import { Skeleton } from "@pulsekit/core";
 import { AppShell } from "./components/app-shell";
-import { AuthPreviewPage } from "./pages/auth-preview";
-import { OverviewPage } from "./pages/overview";
+
+// 路由级懒加载：ECharts 这类重依赖会被单独拆到 dashboard 分包，首屏不背它
+const OverviewPage = lazy(() =>
+  import("./pages/overview").then((module) => ({ default: module.OverviewPage })),
+);
+const AuthPreviewPage = lazy(() =>
+  import("./pages/auth-preview").then((module) => ({ default: module.AuthPreviewPage })),
+);
+const DashboardPreviewPage = lazy(() =>
+  import("./pages/dashboard-preview").then((module) => ({
+    default: module.DashboardPreviewPage,
+  })),
+);
+
+/** 分包加载中的占位，保持与页面同宽避免跳版 */
+function PageFallback() {
+  return (
+    <div className="mx-auto w-full max-w-6xl space-y-4">
+      <Skeleton className="h-8 w-56" />
+      <Skeleton className="h-4 w-80" />
+      <Skeleton className="h-[320px] rounded-2xl" />
+    </div>
+  );
+}
 
 /** Demo 应用根：路由只服务预览，模块本身不依赖路由 */
 export function App() {
   return (
     <BrowserRouter>
       <AppShell>
-        <Routes>
-          <Route path="/" element={<OverviewPage />} />
-          <Route path="/auth" element={<AuthPreviewPage />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
+        <Suspense fallback={<PageFallback />}>
+          <Routes>
+            <Route path="/" element={<OverviewPage />} />
+            <Route path="/auth" element={<AuthPreviewPage />} />
+            <Route path="/dashboard" element={<DashboardPreviewPage />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </Suspense>
       </AppShell>
     </BrowserRouter>
   );
