@@ -1,0 +1,28 @@
+{
+  "name": "@pulsekit/landing",
+  "version": "0.1.0",
+  "description": "PulseKit landing module — 高转化 SaaS 落地页（导航 / Hero / 特性 / 数据 / 证言 / CTA / 页脚）。",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "files": ["src"],
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@pulsekit/core": "workspace:*",
+    "@pulsekit/ui": "workspace:*"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "react": "^19.3.1"
+  }
+}

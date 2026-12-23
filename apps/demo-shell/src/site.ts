@@ -11,6 +11,7 @@ export const NAV_ITEMS: NavItem[] = [
   { href: "/shelf", label: "书架检索" },
   { href: "/drawer", label: "详情抽屉" },
   { href: "/billing", label: "订阅账单" },
+  { href: "/landing", label: "落地页" },
 ];
 
 export interface ModuleEntry {
@@ -67,8 +68,9 @@ export const MODULES: ModuleEntry[] = [
     id: "landing",
     pkg: "@pulsekit/landing",
     name: "落地页",
-    summary: "高转化 SaaS 落地页，独立于后台壳。",
-    status: "planned",
+    summary: "高转化 SaaS 落地页：导航、Hero、特性、数据、证言、CTA 与页脚，纯展示无依赖。",
+    status: "ready",
+    href: "/landing",
   },
   {
     id: "mobile-hub",

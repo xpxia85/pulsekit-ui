@@ -16,6 +16,7 @@
     "@pulsekit/core": "workspace:*",
     "@pulsekit/dashboard": "workspace:*",
     "@pulsekit/drawer": "workspace:*",
+    "@pulsekit/landing": "workspace:*",
     "@pulsekit/shelf": "workspace:*",
     "@pulsekit/tokens": "workspace:*",
     "@pulsekit/ui": "workspace:*",

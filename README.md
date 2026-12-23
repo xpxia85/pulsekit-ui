@@ -19,7 +19,8 @@ pulsekit-ui/
 │       ├── dashboard/       # ✅ 已交付：KPI 看板 + 趋势图 + 来源分布 + 动态流
 │       ├── shelf/           # ✅ 已交付：书架式知识库检索 + 分类色块
 │       ├── drawer/          # ✅ 已交付：右侧详情抽屉 + 时间线
-│       └── billing/         # ✅ 已交付：套餐对比 + 订阅概要 + 账单列表
+│       ├── billing/         # ✅ 已交付：套餐对比 + 订阅概要 + 账单列表
+│       └── landing/         # ✅ 已交付：SaaS 落地页（营销页形态）
 ├── apps/
 │   └── demo-shell/          # 模块拼装预览站（在线 Demo 用）
 └── scripts/
@@ -85,7 +86,7 @@ npm run dev
 | 书架检索 | `@pulsekit/shelf` | ✅ 已交付（可抽离） |
 | 详情抽屉 | `@pulsekit/drawer` | ✅ 已交付（可抽离） |
 | 订阅账单 | `@pulsekit/billing` | ✅ 已交付（可抽离） |
-| 落地页 | `@pulsekit/landing` | 规划中 |
+| 落地页 | `@pulsekit/landing` | ✅ 已交付（可抽离） |
 | 移动端视图 | `@pulsekit/mobile-hub` | 规划中 |
 
 ## 授权

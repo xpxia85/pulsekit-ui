@@ -57,6 +57,13 @@ const REGISTRY = {
     title: "订阅账单模块",
     wrapInCard: false,
   },
+  landing: {
+    entry: "SaasLanding",
+    mock: "landingMockData",
+    actionType: "LandingAction",
+    title: "SaaS 落地页模块",
+    wrapInCard: true,
+  },
   drawer: {
     entry: "DetailTimelineDrawer",
     mock: "drawerMockData",
