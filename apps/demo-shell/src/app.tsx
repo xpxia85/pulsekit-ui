@@ -25,6 +25,11 @@ const DrawerPreviewPage = lazy(() =>
     default: module.DrawerPreviewPage,
   })),
 );
+const BillingPreviewPage = lazy(() =>
+  import("./pages/billing-preview").then((module) => ({
+    default: module.BillingPreviewPage,
+  })),
+);
 
 /** 分包加载中的占位，保持与页面同宽避免跳版 */
 function PageFallback() {
@@ -49,6 +54,7 @@ export function App() {
             <Route path="/dashboard" element={<DashboardPreviewPage />} />
             <Route path="/shelf" element={<ShelfPreviewPage />} />
             <Route path="/drawer" element={<DrawerPreviewPage />} />
+            <Route path="/billing" element={<BillingPreviewPage />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </Suspense>

@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@pulsekit/auth": "workspace:*",
+    "@pulsekit/billing": "workspace:*",
     "@pulsekit/core": "workspace:*",
     "@pulsekit/dashboard": "workspace:*",
     "@pulsekit/drawer": "workspace:*",

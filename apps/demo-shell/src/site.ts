@@ -10,6 +10,7 @@ export const NAV_ITEMS: NavItem[] = [
   { href: "/dashboard", label: "数据总览" },
   { href: "/shelf", label: "书架检索" },
   { href: "/drawer", label: "详情抽屉" },
+  { href: "/billing", label: "订阅账单" },
 ];
 
 export interface ModuleEntry {
@@ -58,8 +59,9 @@ export const MODULES: ModuleEntry[] = [
     id: "billing",
     pkg: "@pulsekit/billing",
     name: "订阅账单",
-    summary: "套餐对比、账单列表与空状态页。",
-    status: "planned",
+    summary: "套餐对比、月付/年付切换、当前订阅概要、账单列表与空状态。",
+    status: "ready",
+    href: "/billing",
   },
   {
     id: "landing",

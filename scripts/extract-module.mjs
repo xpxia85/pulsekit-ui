@@ -50,6 +50,13 @@ const REGISTRY = {
     title: "书架检索模块",
     wrapInCard: false,
   },
+  billing: {
+    entry: "BillingPlans",
+    mock: "billingMockData",
+    actionType: "BillingAction",
+    title: "订阅账单模块",
+    wrapInCard: false,
+  },
   drawer: {
     entry: "DetailTimelineDrawer",
     mock: "drawerMockData",
