@@ -50,6 +50,15 @@ const REGISTRY = {
     title: "书架检索模块",
     wrapInCard: false,
   },
+  drawer: {
+    entry: "DetailTimelineDrawer",
+    mock: "drawerMockData",
+    actionType: "DrawerAction",
+    title: "详情抽屉模块",
+    wrapInCard: false,
+    // 抽屉默认关闭，playground 里需要初始展开才能看到效果
+    extraProps: 'state={{ open: true }}',
+  },
 };
 
 /** 解析命令行参数，返回模块名与输出选项 */
@@ -163,15 +172,16 @@ function buildPlaygroundManifest(moduleName, shellManifest) {
 
 /** 生成 playground 入口文件内容，把模块真的渲染出来 */
 function buildPlaygroundAppSource(moduleName, registry) {
+  const extraProps = registry.extraProps ? ` ${registry.extraProps}` : "";
   const moduleNode = registry.wrapInCard
     ? [
         '      <Card className="overflow-hidden p-0">',
-        `        <${registry.entry} data={${registry.mock}} onAction={handleAction} />`,
+        `        <${registry.entry} data={${registry.mock}}${extraProps} onAction={handleAction} />`,
         "      </Card>",
       ]
     : [
         "      <div>",
-        `        <${registry.entry} data={${registry.mock}} onAction={handleAction} />`,
+        `        <${registry.entry} data={${registry.mock}}${extraProps} onAction={handleAction} />`,
         "      </div>",
       ];
 

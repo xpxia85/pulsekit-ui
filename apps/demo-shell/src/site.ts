@@ -9,6 +9,7 @@ export const NAV_ITEMS: NavItem[] = [
   { href: "/auth", label: "认证模块" },
   { href: "/dashboard", label: "数据总览" },
   { href: "/shelf", label: "书架检索" },
+  { href: "/drawer", label: "详情抽屉" },
 ];
 
 export interface ModuleEntry {
@@ -49,8 +50,9 @@ export const MODULES: ModuleEntry[] = [
     id: "drawer",
     pkg: "@pulsekit/drawer",
     name: "详情抽屉",
-    summary: "右侧详情抽屉与时间线，支持任意记录详情。",
-    status: "planned",
+    summary: "右侧详情抽屉与时间线，Esc / 遮罩 / 按钮三种关闭方式，可与任意列表组合。",
+    status: "ready",
+    href: "/drawer",
   },
   {
     id: "billing",
