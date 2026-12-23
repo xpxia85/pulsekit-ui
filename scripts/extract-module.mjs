@@ -58,11 +58,20 @@ const REGISTRY = {
     wrapInCard: false,
   },
   landing: {
-    entry: "SaasLanding",
+    entry: "LandingView",
     mock: "landingMockData",
-    actionType: "LandingAction",
     title: "SaaS 落地页模块",
     wrapInCard: true,
+    // 落地页用的是语义回调而不是统一 onAction，这里直接把 playground 的接线写全
+    props:
+      'data={landingMockData} onSelectPlan={(tier, cycle) => handleAction({ type: "plan.select", tierId: tier.id, cycle })} onPrimaryCta={() => handleAction({ type: "cta.primary" })} onSecondaryCta={() => handleAction({ type: "cta.secondary" })}',
+    propsDoc: [
+      "| `data` | 落地页全部内容：品牌、导航、Hero、特性、定价档位、FAQ、CTA、页脚 |",
+      "| `defaultCycle` | 初始计费周期，`monthly` 或 `yearly` |",
+      "| `onSelectPlan` | 点击购买时回调，带回 `(tier, cycle)` |",
+      "| `onPrimaryCta` | 主按钮点击（导航、Hero、底部 CTA 共用） |",
+      "| `onSecondaryCta` | 次按钮点击 |",
+    ],
   },
   "mobile-hub": {
     entry: "MobileHubView",
@@ -159,7 +168,7 @@ async function copyPackage(sourceDir, targetDir) {
 }
 
 /** 生成 playground 的 package.json，依赖版本与 demo-shell 保持同步 */
-function buildPlaygroundManifest(moduleName, shellManifest) {
+function buildPlaygroundManifest(moduleName, shellManifest, versions) {
   const pick = (name) => shellManifest.dependencies?.[name] ?? shellManifest.devDependencies?.[name];
   return {
     name: `pulsekit-${moduleName}-playground`,
@@ -172,10 +181,11 @@ function buildPlaygroundManifest(moduleName, shellManifest) {
       preview: "vite preview",
     },
     dependencies: {
-      [`@pulsekit/${moduleName}`]: "^0.1.0",
-      "@pulsekit/core": "^0.1.0",
-      "@pulsekit/tokens": "^0.1.0",
-      "@pulsekit/ui": "^0.1.0",
+      // 版本取自实际包的 package.json，避免模块升版后 ^0.1.0 解析不到
+      [`@pulsekit/${moduleName}`]: `^${versions[moduleName]}`,
+      "@pulsekit/core": `^${versions.core}`,
+      "@pulsekit/tokens": `^${versions.tokens}`,
+      "@pulsekit/ui": `^${versions.ui}`,
       react: pick("react"),
       "react-dom": pick("react-dom"),
     },
@@ -194,22 +204,24 @@ function buildPlaygroundManifest(moduleName, shellManifest) {
 /** 生成 playground 入口文件内容，把模块真的渲染出来 */
 function buildPlaygroundAppSource(moduleName, registry) {
   const extraProps = registry.extraProps ? ` ${registry.extraProps}` : "";
+  // 有自定义 props 的模块（语义回调型）直接用它，其余模块走统一 onAction
+  const attrs = registry.props
+    ? ` ${registry.props}`
+    : ` data={${registry.mock}}${extraProps} onAction={handleAction}`;
+
   const moduleNode = registry.wrapInCard
     ? [
         '      <Card className="overflow-hidden p-0">',
-        `        <${registry.entry} data={${registry.mock}}${extraProps} onAction={handleAction} />`,
+        `        <${registry.entry}${attrs} />`,
         "      </Card>",
       ]
-    : [
-        "      <div>",
-        `        <${registry.entry} data={${registry.mock}}${extraProps} onAction={handleAction} />`,
-        "      </div>",
-      ];
+    : ["      <div>", `        <${registry.entry}${attrs} />`, "      </div>"];
 
-  const importLines = [
-    'import { useState } from "react";',
-    `import { ${registry.entry}, ${registry.mock}, type ${registry.actionType} } from "@pulsekit/${moduleName}";`,
-  ];
+  const importLine = registry.actionType
+    ? `import { ${registry.entry}, ${registry.mock}, type ${registry.actionType} } from "@pulsekit/${moduleName}";`
+    : `import { ${registry.entry}, ${registry.mock} } from "@pulsekit/${moduleName}";`;
+
+  const importLines = ['import { useState } from "react";', importLine];
   if (registry.wrapInCard) importLines.push('import { Card } from "@pulsekit/ui";');
 
   return [
@@ -218,7 +230,7 @@ function buildPlaygroundAppSource(moduleName, registry) {
     "export function App() {",
     "  const [events, setEvents] = useState<string[]>([]);",
     "",
-    "  const handleAction = (action: " + registry.actionType + ") => {",
+    "  const handleAction = (action: " + (registry.actionType ?? "unknown") + ") => {",
     "    setEvents((previous) => [JSON.stringify(action, null, 2), ...previous].slice(0, 6));",
     "  };",
     "",
@@ -230,13 +242,13 @@ function buildPlaygroundAppSource(moduleName, registry) {
     "      </header>",
     ...moduleNode,
     '      <Card className="p-5">',
-    '        <p className="text-sm font-medium">onAction 输出</p>',
+    '        <p className="text-sm font-medium">事件输出</p>',
     '        {events.length ? (',
     '          <pre className="pk-scroll mt-3 max-h-64 overflow-auto rounded-xl bg-muted p-3.5 font-mono text-[11px] leading-relaxed">',
     '            {events.join("\\n\\n")}',
     "          </pre>",
     "        ) : (",
-    '          <p className="mt-2 text-xs text-muted-foreground">在模块里做任意操作，动作会打印在这里。</p>',
+    '          <p className="mt-2 text-xs text-muted-foreground">在模块里做任意操作，事件会打印在这里。</p>',
     "        )}",
     "      </Card>",
     "    </div>",
@@ -247,13 +259,13 @@ function buildPlaygroundAppSource(moduleName, registry) {
 }
 
 /** 写出整个 playground 目录 */
-async function writePlayground(outDir, moduleName, registry, shellManifest) {
+async function writePlayground(outDir, moduleName, registry, shellManifest, versions) {
   const playgroundDir = path.join(outDir, "playground");
   await mkdir(path.join(playgroundDir, "src"), { recursive: true });
 
   await writeJson(
     path.join(playgroundDir, "package.json"),
-    buildPlaygroundManifest(moduleName, shellManifest),
+    buildPlaygroundManifest(moduleName, shellManifest, versions),
   );
 
   await writeFile(
@@ -348,6 +360,37 @@ async function writePlayground(outDir, moduleName, registry, shellManifest) {
 
 /** 生成抽离包的说明文档 */
 async function writeReadme(outDir, moduleName, registry, version) {
+  // 语义回调型模块（有 registry.props）与统一 onAction 型模块的接入示例不同
+  const usageSnippet = registry.props
+    ? [
+        `import { ${registry.entry}, ${registry.mock} } from "@pulsekit/${moduleName}";`,
+        "",
+        `<${registry.entry}`,
+        `  data={${registry.mock}}`,
+        "  onSelectPlan={(tier, cycle) => console.log(tier.id, cycle)}",
+        '  onPrimaryCta={() => console.log("primary cta")}',
+        '  onSecondaryCta={() => console.log("secondary cta")}',
+        "/>",
+      ]
+    : [
+        `import { ${registry.entry}, ${registry.mock}, type ${registry.actionType} } from "@pulsekit/${moduleName}";`,
+        "",
+        `<${registry.entry}`,
+        `  data={${registry.mock}}`,
+        "  onAction={(action) => {",
+        "    // 在这里接你的状态管理或接口",
+        "    console.log(action);",
+        "  }}",
+        "/>",
+      ];
+
+  const propsRows = registry.propsDoc ?? [
+    "| `data` | 结构与全部文案，缺省使用内置 mock，可直接替换成品牌数据 |",
+    "| `state` | 受控状态：`mode` / `loading` / `errors` / `notice` |",
+    "| `theme` | `pulse` / `ocean` / `ember`，抽走后单独指定主题 |",
+    "| `onAction` | 统一交互出口，模块不读 localStorage、不发请求 |",
+  ];
+
   const content = [
     `# @pulsekit/${moduleName} · ${registry.title}（独立包）`,
     "",
@@ -381,25 +424,14 @@ async function writeReadme(outDir, moduleName, registry, version) {
     "3. 按下面的方式渲染，数据与交互全部由你控制。",
     "",
     "```tsx",
-    `import { ${registry.entry}, ${registry.mock}, type ${registry.actionType} } from "@pulsekit/${moduleName}";`,
-    "",
-    `<${registry.entry}`,
-    `  data={${registry.mock}}`,
-    "  onAction={(action) => {",
-    "    // 在这里接你的状态管理或接口",
-    "    console.log(action);",
-    "  }}",
-    "/>",
+    ...usageSnippet,
     "```",
     "",
     "## Props 契约",
     "",
     "| Prop | 说明 |",
     "| :--- | :--- |",
-    "| `data` | 结构与全部文案，缺省使用内置 mock，可直接替换成品牌数据 |",
-    "| `state` | 受控状态：`mode` / `loading` / `errors` / `notice` |",
-    "| `theme` | `pulse` / `ocean` / `ember`，抽走后单独指定主题 |",
-    "| `onAction` | 统一交互出口，模块不读 localStorage、不发请求 |",
+    ...propsRows,
     "",
     "## 授权",
     "",
@@ -497,7 +529,11 @@ async function main() {
   });
 
   // 4. 运行示例与说明
-  await writePlayground(outDir, name, registry, shellManifest);
+  const versions = { [name]: moduleManifest.version };
+  for (const shared of SHARED_PACKAGES) {
+    versions[shared] = (await readJson(path.join(ROOT, "packages", shared, "package.json"))).version;
+  }
+  await writePlayground(outDir, name, registry, shellManifest, versions);
   await writeReadme(outDir, name, registry, moduleManifest.version);
 
   console.log(`\n✅ 已导出 @pulsekit/${name} → ${outDir}`);

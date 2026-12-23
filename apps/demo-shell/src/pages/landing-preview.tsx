@@ -1,6 +1,6 @@
 import { useCallback, useRef, useState } from "react";
 import { Eraser, Monitor } from "lucide-react";
-import { SaasLanding, type LandingAction } from "@pulsekit/landing";
+import { LandingView, landingMockData, type BillingCycle, type PricingTier } from "@pulsekit/landing";
 import { EmptyState } from "@pulsekit/core";
 import { Badge, Button, Card } from "@pulsekit/ui";
 
@@ -11,25 +11,31 @@ interface LogEntry {
   payload: string;
 }
 
-/** 落地页预览：所有链接都不跳转，只把点击回传到动作流，方便核对埋点 */
+/** 落地页预览：导航锚点走原生锚链接，CTA 与购买按钮全部回传到动作流 */
 export function LandingPreviewPage() {
   const [logs, setLogs] = useState<LogEntry[]>([]);
   const sequenceRef = useRef(0);
 
-  const handleAction = useCallback((action: LandingAction) => {
+  /** 追加一条事件日志 */
+  const pushLog = useCallback((type: string, payload: string) => {
     sequenceRef.current += 1;
     setLogs((previous) =>
       [
         {
           id: sequenceRef.current,
           time: new Date().toLocaleTimeString("zh-CN", { hour12: false }),
-          type: action.type,
-          payload: JSON.stringify(action.payload),
+          type,
+          payload,
         },
         ...previous,
       ].slice(0, 12),
     );
   }, []);
+
+  /** 选择套餐 */
+  const handleSelectPlan = (tier: PricingTier, cycle: BillingCycle) => {
+    pushLog("plan.select", JSON.stringify({ tierId: tier.id, cycle }));
+  };
 
   return (
     <div className="mx-auto w-full max-w-6xl space-y-6">
@@ -37,7 +43,7 @@ export function LandingPreviewPage() {
         <div className="flex flex-wrap items-center gap-2">
           <Badge variant="outline">@pulsekit/landing</Badge>
           <span className="text-xs text-muted-foreground">
-            纯展示模块，无异步状态；导航、CTA、页脚点击全部以 action 回传
+            只接收 data 与三个语义回调，定价切换与 FAQ 折叠在模块内完成
           </span>
         </div>
 
@@ -54,7 +60,14 @@ export function LandingPreviewPage() {
           <Monitor className="size-3.5 text-muted-foreground" />
           <span className="font-mono text-[11px] text-muted-foreground">pulsekit.dev/landing</span>
         </div>
-        <SaasLanding onAction={handleAction} />
+
+        <LandingView
+          data={landingMockData}
+          defaultCycle="monthly"
+          onSelectPlan={handleSelectPlan}
+          onPrimaryCta={() => pushLog("cta.primary", "—")}
+          onSecondaryCta={() => pushLog("cta.secondary", "—")}
+        />
       </Card>
 
       <Card className="overflow-hidden p-0">
@@ -81,7 +94,7 @@ export function LandingPreviewPage() {
           ) : (
             <EmptyState
               title="还没有动作"
-              description="点导航、试用按钮或页脚链接，点击事件会出现在这里。"
+              description="切换月付/年付并点购买，或点主次按钮，事件会出现在这里。"
               className="min-h-[140px]"
             />
           )}

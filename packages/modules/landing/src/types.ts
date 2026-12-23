@@ -1,7 +1,10 @@
-import type { ReactNode } from "react";
+import type { LucideIcon } from "lucide-react";
 
 /** 主题名，与 @pulsekit/tokens 的 data-theme 取值一致；允许业务方自定义扩展 */
 export type LandingThemeName = "pulse" | "ocean" | "ember" | (string & {});
+
+/** 计费周期 */
+export type BillingCycle = "monthly" | "yearly";
 
 /** 品牌标识 */
 export interface LandingBrand {
@@ -10,7 +13,7 @@ export interface LandingBrand {
   mark?: string;
 }
 
-/** 顶部导航项 */
+/** 导航项 / 页脚链接 */
 export interface LandingNavItem {
   label: string;
   href: string;
@@ -22,6 +25,13 @@ export interface LandingCtaButton {
   label: string;
 }
 
+/** Hero 区的产品预览框文案（图形本身由模块用纯 CSS 骨架绘制） */
+export interface LandingHeroPreview {
+  title: string;
+  /** 三个指标格的标签 */
+  metricLabels: string[];
+}
+
 /** Hero 区 */
 export interface LandingHero {
   eyebrow?: string;
@@ -31,29 +41,43 @@ export interface LandingHero {
   secondaryCta?: LandingCtaButton;
   /** CTA 下方的小字说明 */
   note?: string;
-  /** 右侧能力清单 */
-  highlights: string[];
+  preview: LandingHeroPreview;
 }
 
-/** 特性卡片，icon 由数据侧提供，模块不内置图标库 */
-export interface LandingFeature {
+/** 特性卡片：图标必须是 lucide-react 组件，避免引入外部图片 */
+export interface FeatureItem {
   id: string;
   title: string;
   description: string;
-  icon?: ReactNode;
+  icon: LucideIcon;
 }
 
-/** 数据条 */
-export interface LandingMetric {
-  value: string;
-  label: string;
+/** 定价档位 */
+export interface PricingTier {
+  id: string;
+  name: string;
+  description?: string;
+  /** 已格式化好的价格文案，例如 "¥299" */
+  monthlyPrice: string;
+  yearlyPrice: string;
+  /** 价格说明，例如 "每月 / 席" */
+  priceNote?: string;
+  features: string[];
+  /** 推荐档位：强调边框 + 徽章 */
+  recommended?: boolean;
+  /** 当前已购档位：CTA 置灰 */
+  current?: boolean;
+  /** 自定义 CTA 文案，缺省用 copy.selectPlan */
+  ctaLabel?: string;
+  /** 年付优惠说明，例如 "年付省 20%" */
+  yearlyHint?: string;
 }
 
-/** 客户证言 */
-export interface LandingTestimonial {
-  quote: string;
-  author: string;
-  role: string;
+/** FAQ 条目 */
+export interface FaqItem {
+  id: string;
+  question: string;
+  answer: string;
 }
 
 /** 底部 CTA 区 */
@@ -72,39 +96,46 @@ export interface LandingFooterGroup {
 
 /** 所有可见文案从数据进来，便于整体替换语言 */
 export interface LandingCopy {
-  trustPrefix: string;
   featuresTitle: string;
   featuresSubtitle: string;
-  metricsTitle: string;
-  testimonialTitle: string;
+  pricingTitle: string;
+  pricingSubtitle: string;
+  monthlyLabel: string;
+  yearlyLabel: string;
+  yearlySaveLabel: string;
+  recommendedTag: string;
+  currentTag: string;
+  selectPlan: string;
+  faqTitle: string;
+  faqSubtitle: string;
   footerNote: string;
 }
 
 /** 模块渲染所需的全部数据 */
 export interface LandingViewData {
-  copy: LandingCopy;
   brand: LandingBrand;
   nav: LandingNavItem[];
   navCta: LandingCtaButton;
   hero: LandingHero;
-  trustLogos: string[];
-  features: LandingFeature[];
-  metrics: LandingMetric[];
-  testimonial: LandingTestimonial;
+  features: FeatureItem[];
+  tiers: PricingTier[];
+  faq: FaqItem[];
   cta: LandingCtaBlock;
   footerGroups: LandingFooterGroup[];
+  copy: LandingCopy;
 }
 
-/** 模块对外发出的唯一动作通道 */
-export type LandingAction =
-  | { type: "nav.click"; payload: { href: string } }
-  | { type: "cta.click"; payload: { ctaId: string } }
-  | { type: "footer.click"; payload: { label: string } };
-
-/** 主组件入参：只有 data / theme / onAction，落地页无异步状态 */
-export interface SaasLandingProps {
-  data?: LandingViewData;
+/**
+ * 主组件入参：只接收 data / defaultCycle / 三个语义回调。
+ * 模块内部不读 localStorage、不发请求、不依赖路由。
+ */
+export interface LandingProps {
+  data: LandingViewData;
+  defaultCycle?: BillingCycle;
   theme?: LandingThemeName;
   className?: string;
-  onAction?: (action: LandingAction) => void;
+  /** 点击某个档位的购买按钮，回调带回档位与当前计费周期 */
+  onSelectPlan?: (tier: PricingTier, cycle: BillingCycle) => void;
+  onPrimaryCta?: () => void;
+  onSecondaryCta?: () => void;
 }

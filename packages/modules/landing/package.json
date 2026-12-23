@@ -1,7 +1,7 @@
 {
   "name": "@pulsekit/landing",
-  "version": "0.1.0",
-  "description": "PulseKit landing module — 高转化 SaaS 落地页（导航 / Hero / 特性 / 数据 / 证言 / CTA / 页脚）。",
+  "version": "0.2.0",
+  "description": "PulseKit landing module — 高转化 SaaS 落地页：Hero、特性、定价切换、FAQ 折叠与底部 CTA。",
   "license": "MIT",
   "type": "module",
   "sideEffects": false,
@@ -16,7 +16,8 @@
   },
   "dependencies": {
     "@pulsekit/core": "workspace:*",
-    "@pulsekit/ui": "workspace:*"
+    "@pulsekit/ui": "workspace:*",
+    "lucide-react": "^1.95.0"
   },
   "peerDependencies": {
     "react": "^19.0.0"
