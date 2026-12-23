@@ -64,6 +64,13 @@ const REGISTRY = {
     title: "SaaS 落地页模块",
     wrapInCard: true,
   },
+  "mobile-hub": {
+    entry: "MobileHubView",
+    mock: "mobileHubMockData",
+    actionType: "MobileHubAction",
+    title: "移动端首页模块",
+    wrapInCard: false,
+  },
   drawer: {
     entry: "DetailTimelineDrawer",
     mock: "drawerMockData",

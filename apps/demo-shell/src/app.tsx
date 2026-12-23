@@ -35,6 +35,11 @@ const LandingPreviewPage = lazy(() =>
     default: module.LandingPreviewPage,
   })),
 );
+const MobileHubPreviewPage = lazy(() =>
+  import("./pages/mobile-hub-preview").then((module) => ({
+    default: module.MobileHubPreviewPage,
+  })),
+);
 
 /** 分包加载中的占位，保持与页面同宽避免跳版 */
 function PageFallback() {
@@ -61,6 +66,7 @@ export function App() {
             <Route path="/drawer" element={<DrawerPreviewPage />} />
             <Route path="/billing" element={<BillingPreviewPage />} />
             <Route path="/landing" element={<LandingPreviewPage />} />
+            <Route path="/mobile-hub" element={<MobileHubPreviewPage />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </Suspense>

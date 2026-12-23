@@ -12,6 +12,7 @@ export const NAV_ITEMS: NavItem[] = [
   { href: "/drawer", label: "详情抽屉" },
   { href: "/billing", label: "订阅账单" },
   { href: "/landing", label: "落地页" },
+  { href: "/mobile-hub", label: "移动端视图" },
 ];
 
 export interface ModuleEntry {
@@ -76,8 +77,9 @@ export const MODULES: ModuleEntry[] = [
     id: "mobile-hub",
     pkg: "@pulsekit/mobile-hub",
     name: "移动端视图",
-    summary: "H5 / 小程序风卡片视图，移动端优先。",
-    status: "planned",
+    summary: "限宽 420px 的 H5 首页：问候头部、快捷入口、工作卡片与吸底导航。",
+    status: "ready",
+    href: "/mobile-hub",
   },
 ];
 
