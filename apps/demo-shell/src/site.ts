@@ -8,6 +8,7 @@ export const NAV_ITEMS: NavItem[] = [
   { href: "/", label: "概览" },
   { href: "/auth", label: "认证模块" },
   { href: "/dashboard", label: "数据总览" },
+  { href: "/shelf", label: "书架检索" },
 ];
 
 export interface ModuleEntry {
@@ -40,8 +41,9 @@ export const MODULES: ModuleEntry[] = [
     id: "shelf",
     pkg: "@pulsekit/shelf",
     name: "书架检索",
-    summary: "书架式知识库与分类色块检索页。",
-    status: "planned",
+    summary: "书架式知识库与分类色块检索页，本地过滤兜底、动作回传，不依赖图表库。",
+    status: "ready",
+    href: "/shelf",
   },
   {
     id: "drawer",

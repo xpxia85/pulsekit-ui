@@ -14,6 +14,7 @@
     "@pulsekit/auth": "workspace:*",
     "@pulsekit/core": "workspace:*",
     "@pulsekit/dashboard": "workspace:*",
+    "@pulsekit/shelf": "workspace:*",
     "@pulsekit/tokens": "workspace:*",
     "@pulsekit/ui": "workspace:*",
     "lucide-react": "^1.95.0",

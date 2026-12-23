@@ -43,6 +43,13 @@ const REGISTRY = {
     title: "数据总览模块",
     wrapInCard: false,
   },
+  shelf: {
+    entry: "ShelfBrowser",
+    mock: "shelfMockData",
+    actionType: "ShelfAction",
+    title: "书架检索模块",
+    wrapInCard: false,
+  },
 };
 
 /** 解析命令行参数，返回模块名与输出选项 */

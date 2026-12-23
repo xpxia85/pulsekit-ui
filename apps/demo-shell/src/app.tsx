@@ -15,6 +15,11 @@ const DashboardPreviewPage = lazy(() =>
     default: module.DashboardPreviewPage,
   })),
 );
+const ShelfPreviewPage = lazy(() =>
+  import("./pages/shelf-preview").then((module) => ({
+    default: module.ShelfPreviewPage,
+  })),
+);
 
 /** 分包加载中的占位，保持与页面同宽避免跳版 */
 function PageFallback() {
@@ -37,6 +42,7 @@ export function App() {
             <Route path="/" element={<OverviewPage />} />
             <Route path="/auth" element={<AuthPreviewPage />} />
             <Route path="/dashboard" element={<DashboardPreviewPage />} />
+            <Route path="/shelf" element={<ShelfPreviewPage />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </Suspense>
