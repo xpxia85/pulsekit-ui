@@ -15,31 +15,6 @@ const DashboardPreviewPage = lazy(() =>
     default: module.DashboardPreviewPage,
   })),
 );
-const ShelfPreviewPage = lazy(() =>
-  import("./pages/shelf-preview").then((module) => ({
-    default: module.ShelfPreviewPage,
-  })),
-);
-const DrawerPreviewPage = lazy(() =>
-  import("./pages/drawer-preview").then((module) => ({
-    default: module.DrawerPreviewPage,
-  })),
-);
-const BillingPreviewPage = lazy(() =>
-  import("./pages/billing-preview").then((module) => ({
-    default: module.BillingPreviewPage,
-  })),
-);
-const LandingPreviewPage = lazy(() =>
-  import("./pages/landing-preview").then((module) => ({
-    default: module.LandingPreviewPage,
-  })),
-);
-const MobileHubPreviewPage = lazy(() =>
-  import("./pages/mobile-hub-preview").then((module) => ({
-    default: module.MobileHubPreviewPage,
-  })),
-);
 
 /** 分包加载中的占位，保持与页面同宽避免跳版 */
 function PageFallback() {
@@ -62,11 +37,6 @@ export function App() {
             <Route path="/" element={<OverviewPage />} />
             <Route path="/auth" element={<AuthPreviewPage />} />
             <Route path="/dashboard" element={<DashboardPreviewPage />} />
-            <Route path="/shelf" element={<ShelfPreviewPage />} />
-            <Route path="/drawer" element={<DrawerPreviewPage />} />
-            <Route path="/billing" element={<BillingPreviewPage />} />
-            <Route path="/landing" element={<LandingPreviewPage />} />
-            <Route path="/mobile-hub" element={<MobileHubPreviewPage />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </Suspense>

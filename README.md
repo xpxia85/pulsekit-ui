@@ -2,8 +2,10 @@
 
 模块化、可单独抽走商用的 React UI 产品线。每个模块都是独立包，支持按需抽离或整套接入。
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-在线预览-111827?style=for-the-badge)](你的_DEMO_链接)
-[![Pro 版](https://img.shields.io/badge/Pro_完整版-早鸟获取-2563EB?style=for-the-badge)](你的_购买_链接)
+<!-- TODO: 拿到在线 Demo 地址后把 # 换成真实链接 -->
+[![Live Demo](https://img.shields.io/badge/Live_Demo-在线预览-111827?style=for-the-badge)](#)
+<!-- TODO: 拿到购买页地址后把 # 换成真实链接 -->
+[![Pro 版](https://img.shields.io/badge/Pro_完整版-早鸟获取-2563EB?style=for-the-badge)](#)
 
 - **技术栈**：Vite 8 + React 19 + TypeScript + Tailwind CSS 4 + shadcn 风格原子组件（无 Radix 依赖）
 - **视觉底座**：`@pulsekit/tokens` 提供 `pulse` / `ocean` / `ember` 3 套主题与暗色模式（CSS 语义变量）
@@ -22,6 +24,8 @@
 | 移动端视图 | `@pulsekit/mobile-hub` | 420px 优先 H5 首页、色块入口、吸底 TabBar | Pro |
 
 > **Pro 交付说明**：含全量模块源码、3 套主题配置、`AI_PROMPTS.md` 二开提示词包与商业授权协议（早鸟阶段享后续更新权益，详见购买页说明）。
+>
+> **仓库范围**：本仓库只包含 Free 模块源码（`auth` / `dashboard`）。表中标注 Pro 的 5 个模块不在本仓库，随 Pro 包交付，因此 `pnpm extract` 在本仓库仅支持 `auth` 与 `dashboard`。
 
 ## 目录结构
 
@@ -30,7 +34,7 @@ pulsekit-ui/
 │   ├── tokens/          # CSS 语义变量、主题与 Tailwind @theme 映射
 │   ├── core/            # cn()、空状态、骨架屏
 │   ├── ui/              # Button / Input / Card / Badge / Checkbox / Separator / Label
-│   └── modules/         # 各业务模块（auth / dashboard / landing / shelf / drawer / billing / mobile-hub）
+│   └── modules/         # Free 模块：auth / dashboard（Pro 模块随 Pro 包交付，不在本仓库）
 ├── apps/demo-shell/     # 在线预览壳
 └── scripts/extract-module.mjs
 

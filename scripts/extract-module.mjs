@@ -43,52 +43,6 @@ const REGISTRY = {
     title: "数据总览模块",
     wrapInCard: false,
   },
-  shelf: {
-    entry: "ShelfBrowser",
-    mock: "shelfMockData",
-    actionType: "ShelfAction",
-    title: "书架检索模块",
-    wrapInCard: false,
-  },
-  billing: {
-    entry: "BillingPlans",
-    mock: "billingMockData",
-    actionType: "BillingAction",
-    title: "订阅账单模块",
-    wrapInCard: false,
-  },
-  landing: {
-    entry: "LandingView",
-    mock: "landingMockData",
-    title: "SaaS 落地页模块",
-    wrapInCard: true,
-    // 落地页用的是语义回调而不是统一 onAction，这里直接把 playground 的接线写全
-    props:
-      'data={landingMockData} onSelectPlan={(tier, cycle) => handleAction({ type: "plan.select", tierId: tier.id, cycle })} onPrimaryCta={() => handleAction({ type: "cta.primary" })} onSecondaryCta={() => handleAction({ type: "cta.secondary" })}',
-    propsDoc: [
-      "| `data` | 落地页全部内容：品牌、导航、Hero、特性、定价档位、FAQ、CTA、页脚 |",
-      "| `defaultCycle` | 初始计费周期，`monthly` 或 `yearly` |",
-      "| `onSelectPlan` | 点击购买时回调，带回 `(tier, cycle)` |",
-      "| `onPrimaryCta` | 主按钮点击（导航、Hero、底部 CTA 共用） |",
-      "| `onSecondaryCta` | 次按钮点击 |",
-    ],
-  },
-  "mobile-hub": {
-    entry: "MobileHubView",
-    mock: "mobileHubMockData",
-    actionType: "MobileHubAction",
-    title: "移动端首页模块",
-    wrapInCard: false,
-  },
-  drawer: {
-    entry: "DetailTimelineDrawer",
-    mock: "drawerMockData",
-    actionType: "DrawerAction",
-    title: "详情抽屉模块",
-    wrapInCard: false,
-    // 抽屉默认关闭，playground 里需要初始展开才能看到效果
-    extraProps: 'state={{ open: true }}',
-  },
 };
 
 /** 解析命令行参数，返回模块名与输出选项 */
